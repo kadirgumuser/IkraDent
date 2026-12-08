@@ -70,7 +70,7 @@ Saf **HTML, CSS ve vanilla JavaScript** ile hazırlanmış, çok sayfalı ve mob
 1. Projeyi bir GitHub deposuna yükleyin.
 2. **Settings → Pages** bölümünde kaynak olarak `main` dalını ve kök klasörü (`/root`) seçin.
 3. Adres `kullanici.github.io/depo-adi/` biçimindeyse (proje sitesi), `404.html` içindeki `GITHUB_PROJE_SITESI` değeri `true` kalmalıdır. Kendi alan adınızı ya da `kullanici.github.io` deposunu kullanıyorsanız bu değeri `false` yapın.
-4. Tüm sayfalarda `https://ikradent.example.com` adresini kendi adresinizle değiştirin. Bu adres şu etiketlerde geçer:
+4. Site şu an **https://kadirgumuser.github.io/IkraDent/** adresinde yayında. Adres değişirse tüm sayfalarda bu adresi yenisiyle değiştirin. Adres şu etiketlerde geçer:
    - `canonical`
    - `og:url`
    - `og:image`
