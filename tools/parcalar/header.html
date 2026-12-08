@@ -1,0 +1,56 @@
+  <!-- Üst menü (Header)
+       {{AKTIF:...}} yer tutucuları, araç tarafından bulunulan sayfaya göre
+       class="... active" aria-current="page" olarak doldurulur.
+       data-spy: anasayfada kaydırırken o an görünen bölümü menüde vurgulamak için. -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+
+      <!-- Logo (anasayfaya döner) -->
+      <a href="{{KOK}}index.html" class="logo" aria-label="İkraDent ana sayfa">
+        <svg viewBox="0 0 180 44" width="160" height="39" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2dd4bf"/>
+              <stop offset="1" stop-color="#0e7490"/>
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="12" fill="url(#logoGrad)"/>
+          <path transform="translate(8 8) scale(1.17)" fill="#fff" d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+          <text x="54" y="31" class="logo-text">
+            <tspan class="logo-text-dark">İkra</tspan><tspan class="logo-text-accent">Dent</tspan>
+          </text>
+        </svg>
+      </a>
+
+      <!-- Menü linkleri (mobilde hamburger ile açılır) -->
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="{{KOK}}index.html" class="nav-link{{AKTIF:anasayfa}}" data-spy="anasayfa">Anasayfa</a></li>
+          <li class="nav-item--dropdown">
+            <a href="{{KOK}}index.html#hizmetler" class="nav-link{{AKTIF:hizmetler}}" data-spy="hizmetler">
+              Hizmetlerimiz <svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </a>
+            <!-- Açılır hizmet listesi -->
+            <ul class="dropdown">
+              <li><a href="{{KOK}}hizmetler/implant.html"{{AKTIF-HIZMET:implant}}>İmplant Tedavisi</a></li>
+              <li><a href="{{KOK}}hizmetler/ortodonti.html"{{AKTIF-HIZMET:ortodonti}}>Ortodonti</a></li>
+              <li><a href="{{KOK}}hizmetler/dis-beyazlatma.html"{{AKTIF-HIZMET:dis-beyazlatma}}>Diş Beyazlatma</a></li>
+              <li><a href="{{KOK}}hizmetler/kanal-tedavisi.html"{{AKTIF-HIZMET:kanal-tedavisi}}>Kanal Tedavisi</a></li>
+              <li><a href="{{KOK}}hizmetler/cocuk-dis-hekimligi.html"{{AKTIF-HIZMET:cocuk-dis-hekimligi}}>Çocuk Diş Hekimliği</a></li>
+              <li><a href="{{KOK}}hizmetler/estetik-dis-hekimligi.html"{{AKTIF-HIZMET:estetik-dis-hekimligi}}>Estetik Diş Hekimliği</a></li>
+            </ul>
+          </li>
+          <li><a href="{{KOK}}index.html#hakkimizda" class="nav-link" data-spy="hakkimizda">Hakkımızda</a></li>
+          <li><a href="{{KOK}}hekimlerimiz.html" class="nav-link{{AKTIF:hekimler}}" data-spy="hekimler">Hekimlerimiz</a></li>
+          <li><a href="{{KOK}}hasta-rehberi.html" class="nav-link{{AKTIF:rehber}}">Hasta Rehberi</a></li>
+          <li><a href="{{KOK}}index.html#iletisim" class="nav-link" data-spy="iletisim">İletişim</a></li>
+        </ul>
+        <a href="{{KOK}}index.html#iletisim" class="btn btn-primary nav-cta">Randevu Al</a>
+      </nav>
+
+      <!-- Hamburger butonu (sadece mobilde görünür) -->
+      <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>

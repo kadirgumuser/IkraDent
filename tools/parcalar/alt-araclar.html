@@ -1,0 +1,23 @@
+  <!-- Sabit WhatsApp butonu (sağ alt). Demo: data-demo-link → tıklanınca uyarı gösterir.
+       Gerçek kullanımda href="https://wa.me/90XXXXXXXXXX" yazıp data-demo-link'i silin
+       (veya js/main.js içindeki SITE_AYARLARI.demoModu'nu false yapın). -->
+  <a href="#" class="whatsapp-btn" data-demo-link aria-label="WhatsApp ile yazın (demo)" title="WhatsApp (demo)">
+    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+  </a>
+
+  <!-- Tema değiştirici (sol alt): Turkuaz ↔ Lacivert. Seçim tarayıcıda hatırlanır. -->
+  <div class="theme-switch" role="group" aria-label="Renk teması">
+    <span class="theme-switch-label">Tema</span>
+    <button type="button" class="theme-option theme-option--turkuaz" data-theme-value="turkuaz" aria-pressed="true" aria-label="Turkuaz tema" title="Turkuaz"></button>
+    <button type="button" class="theme-option theme-option--lacivert" data-theme-value="lacivert" aria-pressed="false" aria-label="Lacivert tema" title="Lacivert"></button>
+  </div>
+
+  <!-- Mobil alt bar (sadece 900px altında görünür): hızlı arama ve randevu -->
+  <nav class="mobile-bar" aria-label="Hızlı iletişim">
+    <a href="tel:02160000000" class="btn btn-outline">
+      <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> Ara
+    </a>
+    <a href="{{KOK}}index.html#iletisim" class="btn btn-primary">
+      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Randevu Al
+    </a>
+  </nav>

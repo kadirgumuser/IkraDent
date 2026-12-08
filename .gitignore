@@ -1,0 +1,10 @@
+# Claude Code ayarları
+.claude/
+
+# Node.js
+node_modules/
+
+# İşletim sistemi dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- ==========================================================
+       SAYFA AYARLARI (head)
+       Karakter seti, mobil uyum, başlık, açıklama, font ve stil dosyaları
+       ========================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ---------- TEMEL SEO ----------
+       title: Tarayıcı sekmesinde ve Google sonuçlarında görünen başlık (~60 karakter).
+       description: Google sonuçlarında başlığın altındaki özet (~155 karakter). -->
+  <title>İkraDent Ağız ve Diş Sağlığı Polikliniği | Kadıköy, İstanbul</title>
+  <meta name="description" content="Kadıköy'de implant, ortodonti, diş beyazlatma, kanal tedavisi, çocuk ve estetik diş hekimliği hizmetleri. Online randevu talebi oluşturun. (Demo site)">
+
+  <!-- canonical: Sayfanın "asıl" adresi; aynı içerik farklı adreslerde açılırsa Google'a hangisinin esas olduğunu söyler.
+       ÖNEMLİ: Site yayına alınınca aşağıdaki tüm "https://ikradent.example.com/" adreslerini
+       gerçek alan adınızla değiştirin (canonical, og:url, og:image, twitter:image). -->
+  <link rel="canonical" href="https://ikradent.example.com/">
+
+  <!-- ---------- OPEN GRAPH (WhatsApp, Facebook, LinkedIn, Telegram önizlemesi) ----------
+       Link paylaşılınca çıkan kartın başlığı, açıklaması ve görselini belirler.
+       og:image mutlaka TAM adres (https://...) olmalı ve PNG/JPG olmalı; önerilen boyut 1200x630. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="İkraDent">
+  <meta property="og:title" content="İkraDent Ağız ve Diş Sağlığı Polikliniği | Kadıköy">
+  <meta property="og:description" content="Sağlıklı gülüşler, güvenilir ellerde. Kadıköy'de ağız ve diş sağlığı hizmetleri, online randevu talebi.">
+  <meta property="og:url" content="https://ikradent.example.com/">
+  <meta property="og:image" content="https://ikradent.example.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İkraDent logosu ve 'Sağlıklı gülüşler, güvenilir ellerde.' sloganı">
+
+  <!-- ---------- X (TWITTER) KARTI ----------
+       X, Open Graph'ı da okur; bu satırlar büyük görselli kart çıkmasını sağlar. -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="İkraDent Ağız ve Diş Sağlığı Polikliniği | Kadıköy">
+  <meta name="twitter:description" content="Sağlıklı gülüşler, güvenilir ellerde. Kadıköy'de ağız ve diş sağlığı hizmetleri.">
+  <meta name="twitter:image" content="https://ikradent.example.com/images/og-image.png">
+
+  <!-- ORTAK:HEAD -->
+  <!-- ---------- ORTAK HEAD (tools/parcalar/head.html) ----------
+       Favicon, fontlar, stil ve script dosyaları. Tüm sayfalarda aynıdır.
+       Değiştirmek için tools/parcalar/head.html dosyasını düzenleyip
+       "node tools/ortak-guncelle.js" komutunu çalıştırın. -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Mobil tarayıcılarda adres çubuğu rengi (tema değişince JS günceller) -->
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Yerel fontlar (Inter + Poppins) ve ana stil dosyası -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Sayfa çizilmeden önce çalışır (titreme olmasın diye):
+       - JS açıksa <html>'e "js" sınıfı ekler (kaydırma animasyonları için)
+       - Demo şeridi bu oturumda kapatıldıysa gizler
+       - Daha önce seçilen renk temasını uygular -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('demoBannerClosed') === '1') document.documentElement.classList.add('demo-closed');
+      if (localStorage.getItem('ikradentTema') === 'lacivert') document.documentElement.setAttribute('data-theme', 'lacivert');
+    } catch (e) {}
+  </script>
+  <!-- Ana JavaScript dosyası (defer: sayfa yüklendikten sonra çalışır) -->
+  <script src="js/main.js" defer></script>
+  <!-- /ORTAK:HEAD -->
+</head>
+<body>
+
+  <!-- ORTAK:IKONLAR -->
+  <!-- ==========================================================
+       İKON KÜTÜPHANESİ (SVG Sprite)
+       Sayfadaki tüm ikonlar burada bir kez tanımlanır,
+       sonra <svg><use href="#icon-adi"></use></svg> ile kullanılır.
+       Görünmezdir, sadece "depo" görevi görür.
+       ========================================================== -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Diş -->
+    <symbol id="icon-tooth" viewBox="0 0 24 24">
+      <path d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+    </symbol>
+    <!-- İmplant: diş kuronu + vida -->
+    <symbol id="icon-implant" viewBox="0 0 24 24">
+      <path d="M7 2.5h10c1.6 0 2.6 1.5 2 3L18 9H6L5 5.5c-.6-1.5.4-3 2-3z"/>
+      <path d="M8 12h8M8.8 15h6.4M9.6 18h4.8M12 9v12.5"/>
+    </symbol>
+    <!-- Ortodonti: braketli dişler -->
+    <symbol id="icon-braces" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="5" height="10" rx="2"/>
+      <rect x="9.5" y="7" width="5" height="10" rx="2"/>
+      <rect x="16" y="7" width="5" height="10" rx="2"/>
+      <path d="M1.5 12h21"/>
+    </symbol>
+    <!-- Beyazlatma: parıltı -->
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/>
+      <path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+    </symbol>
+    <!-- Kanal tedavisi: diş + kök kanalları -->
+    <symbol id="icon-root" viewBox="0 0 24 24">
+      <path d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+      <path d="M9 8.5c0 3 .3 6 -1.5 10M15 8.5c0 3-.3 6 1.5 10"/>
+    </symbol>
+    <!-- Çocuk diş hekimliği: gülen yüz -->
+    <symbol id="icon-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M8 14c1 1.5 2.4 2.3 4 2.3s3-.8 4-2.3"/>
+      <path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/>
+    </symbol>
+    <!-- Estetik diş hekimliği: elmas -->
+    <symbol id="icon-gem" viewBox="0 0 24 24">
+      <path d="M6 3.5h12l3.5 5.5L12 21 2.5 9z"/>
+      <path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12"/>
+    </symbol>
+    <!-- Kalkan + onay (steril ortam) -->
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2.5l8 3v6c0 4.7-3.4 8.7-8 9.8-4.6-1.1-8-5.1-8-9.8v-6z"/>
+      <path d="M8.5 12l2.5 2.5 4.5-5"/>
+    </symbol>
+    <!-- Monitör (modern cihazlar) -->
+    <symbol id="icon-monitor" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+      <path d="M8 21h8M12 16.5V21M6.5 11l2.5-3 2.5 3.5 2-2 3 3"/>
+    </symbol>
+    <!-- Kişiler (uzman kadro) -->
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5"/>
+      <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2.2.6 3.5 2.6 3.5 5.8"/>
+    </symbol>
+    <!-- Konuşma balonu (bilgilendirme) -->
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4v-4.5A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z"/>
+      <path d="M7.5 9h9M7.5 12h6"/>
+    </symbol>
+    <!-- Telefon -->
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>
+    </symbol>
+    <!-- E-posta -->
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+      <path d="M3 6l9 7 9-7"/>
+    </symbol>
+    <!-- Konum işareti -->
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/>
+      <circle cx="12" cy="9.5" r="2.5"/>
+    </symbol>
+    <!-- Saat -->
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 7v5l3.5 2"/>
+    </symbol>
+    <!-- Takvim -->
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2"/>
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
+    </symbol>
+    <!-- Onay işareti -->
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <!-- Aşağı ok (açılır menü) -->
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <!-- Sağ ok (linkler) -->
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <!-- Bilgi -->
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 11v5.5M12 7.5v.01" stroke-width="2.4"/>
+    </symbol>
+    <!-- Kitap (hasta rehberi) -->
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/>
+      <path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M8 7.5h8M8 11h5"/>
+    </symbol>
+    <!-- Diş fırçası -->
+    <symbol id="icon-brush" viewBox="0 0 24 24">
+      <path d="M2.5 16h11"/>
+      <rect x="13.5" y="14" width="8" height="4" rx="1"/>
+      <path d="M15 14v-4M17.5 14v-4M20 14v-4"/>
+    </symbol>
+    <!-- Diş ipi (dalgalı çizgi) -->
+    <symbol id="icon-floss" viewBox="0 0 24 24">
+      <path d="M3 18c3 0 3-12 6-12s3 12 6 12 3-12 6-12"/>
+    </symbol>
+    <!-- Uyarı (demo bildirimi) -->
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 3l9.5 17h-19z"/>
+      <path d="M12 10v4.5M12 17.5v.01" stroke-width="2.4"/>
+    </symbol>
+    <!-- Instagram -->
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M17.5 6.5h.01" stroke-width="2.6"/>
+    </symbol>
+    <!-- Facebook -->
+    <symbol id="icon-facebook" viewBox="0 0 24 24">
+      <path d="M14 8.5h3V4.5h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l.8-4H14v-2.5a.5.5 0 0 1 .5-.5z"/>
+    </symbol>
+    <!-- LinkedIn -->
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13.5a2.5 2.5 0 0 1 5 0v3"/>
+    </symbol>
+    <!-- WhatsApp (dolgulu telefon ahizesi içerir) -->
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/>
+      <path fill="currentColor" stroke="none" d="M8.6 7.4c.3-.3.8-.3 1 .1l1 1.6c.2.3.1.7-.1.9l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.6-.3.9-.1l1.6 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.5.7-2.3.4-2.2-1-4-2.8-5-5-.3-.8-.2-1.7.4-2.3z"/>
+    </symbol>
+  </svg>
+  <!-- /ORTAK:IKONLAR -->
+
+
+  <!-- ORTAK:DEMO-SERIT -->
+  <!-- Demo şeridi: kapatma butonu js/main.js içindeki "DEMO ŞERİDİ" bölümünde çalışır;
+       kapatılınca tarayıcı oturumu boyunca gizli kalır. -->
+  <div class="demo-banner" id="demoBanner" role="note">
+    <p><strong>Demo:</strong> Bu site bir portfolyo/demo çalışmasıdır. İkraDent gerçek bir klinik değildir.</p>
+    <button type="button" class="demo-banner-close" id="demoBannerClose" aria-label="Demo uyarısını kapat">&times;</button>
+  </div>
+  <!-- /ORTAK:DEMO-SERIT -->
+
+
+  <!-- ORTAK:HEADER -->
+  <!-- Üst menü (Header)
+       {{AKTIF:...}} yer tutucuları, araç tarafından bulunulan sayfaya göre
+       class="... active" aria-current="page" olarak doldurulur.
+       data-spy: anasayfada kaydırırken o an görünen bölümü menüde vurgulamak için. -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+
+      <!-- Logo (anasayfaya döner) -->
+      <a href="#anasayfa" class="logo" aria-label="İkraDent ana sayfa">
+        <svg viewBox="0 0 180 44" width="160" height="39" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2dd4bf"/>
+              <stop offset="1" stop-color="#0e7490"/>
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="12" fill="url(#logoGrad)"/>
+          <path transform="translate(8 8) scale(1.17)" fill="#fff" d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+          <text x="54" y="31" class="logo-text">
+            <tspan class="logo-text-dark">İkra</tspan><tspan class="logo-text-accent">Dent</tspan>
+          </text>
+        </svg>
+      </a>
+
+      <!-- Menü linkleri (mobilde hamburger ile açılır) -->
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="#anasayfa" class="nav-link active" aria-current="page" data-spy="anasayfa">Anasayfa</a></li>
+          <li class="nav-item--dropdown">
+            <a href="#hizmetler" class="nav-link" data-spy="hizmetler">
+              Hizmetlerimiz <svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </a>
+            <!-- Açılır hizmet listesi -->
+            <ul class="dropdown">
+              <li><a href="hizmetler/implant.html">İmplant Tedavisi</a></li>
+              <li><a href="hizmetler/ortodonti.html">Ortodonti</a></li>
+              <li><a href="hizmetler/dis-beyazlatma.html">Diş Beyazlatma</a></li>
+              <li><a href="hizmetler/kanal-tedavisi.html">Kanal Tedavisi</a></li>
+              <li><a href="hizmetler/cocuk-dis-hekimligi.html">Çocuk Diş Hekimliği</a></li>
+              <li><a href="hizmetler/estetik-dis-hekimligi.html">Estetik Diş Hekimliği</a></li>
+            </ul>
+          </li>
+          <li><a href="#hakkimizda" class="nav-link" data-spy="hakkimizda">Hakkımızda</a></li>
+          <li><a href="hekimlerimiz.html" class="nav-link" data-spy="hekimler">Hekimlerimiz</a></li>
+          <li><a href="hasta-rehberi.html" class="nav-link">Hasta Rehberi</a></li>
+          <li><a href="#iletisim" class="nav-link" data-spy="iletisim">İletişim</a></li>
+        </ul>
+        <a href="#iletisim" class="btn btn-primary nav-cta">Randevu Al</a>
+      </nav>
+
+      <!-- Hamburger butonu (sadece mobilde görünür) -->
+      <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <!-- /ORTAK:HEADER -->
+
+
+  <main>
+
+    <!-- ==========================================================
+         2. HERO (Karşılama alanı)
+         Sayfanın ilk görünen bölümü: başlık, açıklama, iki buton.
+         Sağ taraftaki görsel tamamen CSS + SVG ile çizilmiştir.
+         ========================================================== -->
+    <section class="hero" id="anasayfa">
+      <div class="container hero-inner">
+
+        <div class="hero-content">
+          <p class="eyebrow">Kadıköy · Ağız ve Diş Sağlığı Polikliniği</p>
+          <h1 class="hero-title">Sağlıklı gülüşler, <span class="text-accent">güvenilir ellerde.</span></h1>
+          <p class="hero-text">
+            İkraDent'te muayeneden tedaviye kadar her adımı size açıkça anlatıyor,
+            sizin için uygun tedavi planını birlikte oluşturuyoruz.
+          </p>
+          <div class="hero-buttons">
+            <a href="#iletisim" class="btn btn-primary">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Randevu Al
+            </a>
+            <a href="#hizmetler" class="btn btn-outline">Hizmetlerimiz</a>
+          </div>
+        </div>
+
+        <!-- Hero görsel alanı
+             Görsel: images/hero.jpg  →  önerilen boyut 1000 x 1250 px (dikey, 4:5 oran)
+             Hero ekranın ilk görünen kısmında olduğu için loading="eager" (hemen yükle)
+             ve fetchpriority="high" (öncelikli indir) kullanılır; lazy KULLANILMAZ.
+             width/height: görsel yüklenmeden yerini ayırır, sayfa "zıplamaz". -->
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+          <div class="media-frame media-frame--hero">
+            <!-- Görsel bulunamazsa bu yer tutucu görünür (JS ile) -->
+            <div class="media-fallback" aria-hidden="true">
+              <svg class="icon"><use href="#icon-tooth"></use></svg>
+              <span>images/hero.jpg<br>1000 × 1250 px</span>
+            </div>
+            <img src="images/hero.jpg"
+                 alt="İkraDent kliniğinde muayene odası"
+                 width="1000" height="1250"
+                 loading="eager" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-badge hero-badge--top" aria-hidden="true">
+            <svg class="icon"><use href="#icon-shield"></use></svg>
+            Steril ortam
+          </div>
+          <div class="hero-badge hero-badge--bottom" aria-hidden="true">
+            <svg class="icon"><use href="#icon-clock"></use></svg>
+            Randevulu çalışma
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         3. HİZMETLERİMİZ
+         6 adet ikonlu hizmet kartı; her kart hizmetler/ klasöründeki detay sayfasına gider.
+         Kartlar CSS Grid ile dizilir:
+         masaüstünde 3, tablette 2, mobilde 1 sütun.
+         ========================================================== -->
+    <section class="section" id="hizmetler">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <p class="eyebrow">Hizmetlerimiz</p>
+          <h2 class="section-title">Size sunduğumuz tedaviler</h2>
+          <p class="section-text">Her tedavi öncesinde detaylı muayene yapılır ve seçenekler sizinle birlikte değerlendirilir.</p>
+        </div>
+
+        <!-- İÇERİK KONTROLÜ GEREKLİ -->
+        <div class="services-grid">
+          <!-- Kart 1: İmplant -->
+          <a href="hizmetler/implant.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-implant"></use></svg></div>
+            <h3>İmplant Tedavisi</h3>
+            <p>Eksik dişlerin yerine çene kemiğine yerleştirilen yapay kökler ile çiğneme fonksiyonunun desteklenmesi.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+
+          <!-- Kart 2: Ortodonti -->
+          <a href="hizmetler/ortodonti.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-braces"></use></svg></div>
+            <h3>Ortodonti</h3>
+            <p>Diş ve çene düzensizliklerinin braket veya şeffaf plak gibi yöntemlerle düzenlenmesi.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+
+          <!-- Kart 3: Diş beyazlatma -->
+          <a href="hizmetler/dis-beyazlatma.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-sparkle"></use></svg></div>
+            <h3>Diş Beyazlatma</h3>
+            <p>Hekim kontrolünde uygulanan, dişlerin renk tonunu açmaya yönelik beyazlatma işlemleri.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+
+          <!-- Kart 4: Kanal tedavisi -->
+          <a href="hizmetler/kanal-tedavisi.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-root"></use></svg></div>
+            <h3>Kanal Tedavisi</h3>
+            <p>İltihaplanmış veya hasar görmüş diş sinirinin temizlenerek dişin ağızda korunmasının amaçlanması.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+
+          <!-- Kart 5: Çocuk diş hekimliği -->
+          <a href="hizmetler/cocuk-dis-hekimligi.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-smile"></use></svg></div>
+            <h3>Çocuk Diş Hekimliği</h3>
+            <p>Süt ve daimi dişlerin takibi, koruyucu uygulamalar ve çocuklara uygun, sakin bir muayene ortamı.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+
+          <!-- Kart 6: Estetik diş hekimliği -->
+          <a href="hizmetler/estetik-dis-hekimligi.html" class="card service-card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#icon-gem"></use></svg></div>
+            <h3>Estetik Diş Hekimliği</h3>
+            <p>Lamina, bonding ve porselen restorasyonlar gibi gülüş tasarımına yönelik uygulamalar.</p>
+            <span class="card-link">Detaylı bilgi <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         4. HAKKIMIZDA
+         Üst: solda görsel, sağda tanıtım metni.
+         Alt: 4 öne çıkan özellik (masaüstünde yan yana).
+         ========================================================== -->
+    <section class="section section--soft" id="hakkimizda">
+      <div class="container about-inner">
+
+        <!-- Hakkımızda görsel alanı
+             Görsel: images/hakkimizda.jpg  →  önerilen boyut 1200 x 900 px (yatay, 4:3 oran)
+             Sayfanın aşağısında olduğu için loading="lazy": kullanıcı bu bölüme
+             yaklaşana kadar indirilmez → ilk açılış hızlanır. -->
+        <div class="about-media reveal">
+          <div class="media-frame media-frame--about">
+            <div class="media-fallback" aria-hidden="true">
+              <svg class="icon"><use href="#icon-monitor"></use></svg>
+              <span>images/hakkimizda.jpg<br>1200 × 900 px</span>
+            </div>
+            <img src="images/hakkimizda.jpg"
+                 alt="İkraDent kliniğinin bekleme ve tedavi alanı"
+                 width="1200" height="900"
+                 loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <p class="eyebrow">Hakkımızda</p>
+          <h2 class="section-title">İkraDent'i tanıyın</h2>
+          <p>
+            İkraDent Ağız ve Diş Sağlığı Polikliniği, Kadıköy'de hastalarına sakin ve
+            düzenli bir ortamda hizmet vermek amacıyla kurulmuştur.
+          </p>
+          <p>
+            Önceliğimiz; her hastayı dinlemek, tedavi seçeneklerini anlaşılır biçimde
+            açıklamak ve süreci hasta ile birlikte planlamaktır.
+          </p>
+          <a href="#hekimler" class="btn btn-outline">Hekimlerimizi tanıyın</a>
+        </div>
+
+        <ul class="features">
+          <li class="feature reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#icon-shield"></use></svg></div>
+            <div>
+              <h3>Steril Ortam</h3>
+              <p>Tüm aletler sterilizasyon protokollerine uygun şekilde hazırlanır.</p>
+            </div>
+          </li>
+          <li class="feature reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#icon-monitor"></use></svg></div>
+            <div>
+              <h3>Modern Cihazlar</h3>
+              <p>Dijital röntgen ve güncel ekipmanlarla teşhis ve tedavi desteği.</p>
+            </div>
+          </li>
+          <li class="feature reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#icon-users"></use></svg></div>
+            <div>
+              <h3>Uzman Kadro</h3>
+              <p>Farklı alanlarda uzmanlaşmış diş hekimlerinden oluşan bir ekip.</p>
+            </div>
+          </li>
+          <li class="feature reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#icon-chat"></use></svg></div>
+            <div>
+              <h3>Açık Bilgilendirme</h3>
+              <p>Tedavi öncesinde süreç, seçenekler ve dikkat edilmesi gerekenler anlatılır.</p>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         5. HEKİMLERİMİZ
+         3 hayali hekim kartı. Fotoğraf yerine baş harfli avatar kullanılır.
+         Gerçek fotoğraf eklemek için .avatar içine <img> koyabilirsiniz.
+         ========================================================== -->
+    <section class="section" id="hekimler">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <p class="eyebrow">Hekimlerimiz</p>
+          <h2 class="section-title">Ekibimizle tanışın</h2>
+          <p class="section-text">Her biri kendi alanında deneyimli hekimlerimiz, tedavi sürecinizde yanınızda.</p>
+        </div>
+
+        <div class="doctors-grid">
+          <article class="card doctor-card reveal">
+            <div class="avatar avatar--1" aria-hidden="true">İG</div>
+            <h3>Dt. İkra Hatun Gümüşer</h3>
+            <p class="doctor-role">İmplantoloji</p>
+            <p>İmplant planlaması ve eksik diş tedavileri üzerine çalışmaktadır.</p>
+            <a href="hekimlerimiz.html#hekim-implantoloji" class="card-link">Profili gör <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </article>
+
+          <article class="card doctor-card reveal">
+            <div class="avatar avatar--2" aria-hidden="true">İG</div>
+            <h3>Dt. İkra Hatun Gümüşer</h3>
+            <p class="doctor-role">Ortodonti</p>
+            <p>Çocuk ve yetişkinlerde diş düzensizliklerinin tedavisiyle ilgilenmektedir.</p>
+            <a href="hekimlerimiz.html#hekim-ortodonti" class="card-link">Profili gör <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </article>
+
+          <article class="card doctor-card reveal">
+            <div class="avatar avatar--3" aria-hidden="true">İG</div>
+            <h3>Dt. İkra Hatun Gümüşer</h3>
+            <p class="doctor-role">Çocuk Diş Hekimliği (Pedodonti)</p>
+            <p>Çocukların ağız ve diş sağlığı takibi ve koruyucu uygulamalar üzerine çalışmaktadır.</p>
+            <a href="hekimlerimiz.html#hekim-pedodonti" class="card-link">Profili gör <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         6. SIKÇA SORULAN SORULAR (Accordion)
+         Soruya tıklayınca cevap açılır, diğer açık cevap kapanır.
+         Davranış js/main.js içindeki "SSS" bölümünde.
+         ========================================================== -->
+    <section class="section section--soft" id="sss">
+      <div class="container container--narrow">
+
+        <div class="section-header reveal">
+          <p class="eyebrow">SSS</p>
+          <h2 class="section-title">Sıkça sorulan sorular</h2>
+        </div>
+
+        <!-- İÇERİK KONTROLÜ GEREKLİ -->
+        <div class="accordion reveal">
+          <div class="accordion-item">
+            <button class="accordion-button" aria-expanded="false">
+              İlk muayenede neler yapılıyor?
+              <span class="accordion-symbol" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel">
+              <p>İlk muayenede ağız içi kontrol yapılır, gerekli görülürse röntgen alınır. Ardından hekiminiz bulguları ve olası tedavi seçeneklerini sizinle paylaşır.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button" aria-expanded="false">
+              Randevuyu nasıl alabilirim?
+              <span class="accordion-symbol" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel">
+              <p>Sayfanın alt kısmındaki randevu formunu doldurabilir veya çalışma saatleri içinde telefonla bize ulaşabilirsiniz. Ekibimiz uygun gün ve saati sizinle birlikte belirler.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button" aria-expanded="false">
+              Diş beyazlatma herkese uygulanabilir mi?
+              <span class="accordion-symbol" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel">
+              <p>Beyazlatma öncesinde dişlerin ve diş etlerinin durumu değerlendirilir. Uygunluk, muayene sonrasında hekiminiz tarafından belirlenir.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button" aria-expanded="false">
+              Çocuğumu ilk kez ne zaman diş hekimine götürmeliyim?
+              <span class="accordion-symbol" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel">
+              <p>Genellikle ilk süt dişi çıktıktan sonra, yaklaşık bir yaş civarında ilk kontrolün yapılması önerilir. Erken kontroller, çocuğun diş hekimine alışmasına da yardımcı olur.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button" aria-expanded="false">
+              İmplant tedavisi ne kadar sürer?
+              <span class="accordion-symbol" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel">
+              <p>Süre; kemik yapısına, genel sağlık durumuna ve uygulanacak yönteme göre kişiden kişiye değişir. Muayene sonrasında size özel bir zaman planı sunulur.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         7. İLETİŞİM
+         Sol: randevu formu (gerçek bir yere gönderilmez).
+         Sağ: iletişim bilgileri, çalışma saatleri, harita alanı.
+         ========================================================== -->
+    <section class="section" id="iletisim">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <p class="eyebrow">İletişim</p>
+          <h2 class="section-title">Randevu talebi oluşturun</h2>
+          <p class="section-text">Formu doldurun, ekibimiz uygun bir zaman için sizinle iletişime geçsin.</p>
+        </div>
+
+        <div class="contact-inner">
+
+          <!-- Randevu formu
+               novalidate: tarayıcının kendi uyarılarını kapatır,
+               doğrulamayı main.js içinde kendimiz yapıyoruz. -->
+          <form class="card contact-form reveal" id="appointmentForm" novalidate>
+
+            <div class="form-group">
+              <label for="name">Ad Soyad</label>
+              <input type="text" id="name" name="name" placeholder="Adınız ve soyadınız" autocomplete="name">
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="tel" id="phone" name="phone" placeholder="05XX XXX XX XX" autocomplete="tel">
+                <span class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="date">Tercih Edilen Tarih</label>
+                <input type="date" id="date" name="date">
+                <span class="error-msg" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Hizmet</label>
+              <select id="service" name="service">
+                <option value="">Bir hizmet seçin</option>
+                <option value="muayene">Genel Muayene</option>
+                <option value="implant">İmplant Tedavisi</option>
+                <option value="ortodonti">Ortodonti</option>
+                <option value="beyazlatma">Diş Beyazlatma</option>
+                <option value="kanal">Kanal Tedavisi</option>
+                <option value="cocuk">Çocuk Diş Hekimliği</option>
+                <option value="estetik">Estetik Diş Hekimliği</option>
+              </select>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mesajınız</label>
+              <textarea id="message" name="message" rows="4" placeholder="Şikayetinizi veya sorunuzu kısaca yazın"></textarea>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- KVKK onay kutusu (zorunlu)
+                 Linke tıklanınca aydınlatma metni modal pencerede açılır. -->
+            <div class="form-group form-group--check">
+              <label class="checkbox">
+                <input type="checkbox" id="kvkk" name="kvkk">
+                <span class="checkbox-box" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-check"></use></svg>
+                </span>
+                <span class="checkbox-text">
+                  <button type="button" class="link-button" id="kvkkOpen" aria-haspopup="dialog">KVKK Aydınlatma Metni</button>'ni
+                  okudum, kişisel verilerimin randevu talebimin değerlendirilmesi amacıyla işlenmesini kabul ediyorum.
+                </span>
+              </label>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Randevu Talebi Gönder</button>
+            <p class="form-note">Demo form: girilen bilgiler hiçbir yere gönderilmez.</p>
+
+            <!-- Hata mesajı (sadece gerçek gönderim açıkken ve gönderim başarısız olursa) -->
+            <div class="form-error-box" id="formError" role="alert" hidden>
+              Talebiniz gönderilemedi. Lütfen daha sonra tekrar deneyin veya bizi telefonla arayın.
+            </div>
+
+            <!-- Başarı mesajı (form gönderilince JS ile görünür olur) -->
+            <div class="form-success" id="formSuccess" role="status" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+              Talebiniz alındı, sizinle iletişime geçeceğiz.
+            </div>
+          </form>
+
+          <!-- İletişim bilgileri + çalışma saatleri + harita -->
+          <div class="contact-info reveal">
+
+            <div class="card info-card">
+              <h3>İletişim Bilgileri</h3>
+              <ul class="info-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                  Caferağa Mah. Örnek Sok. No: 0, Kadıköy / İstanbul
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                  <a href="tel:02160000000">0216 000 00 00</a>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <a href="mailto:info@ikradent-demo.com">info@ikradent-demo.com</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card info-card">
+              <h3>Çalışma Saatleri</h3>
+              <table class="hours">
+                <tbody>
+                  <tr><td>Pazartesi – Cuma</td><td>09:00 – 19:00</td></tr>
+                  <tr><td>Cumartesi</td><td>09:00 – 15:00</td></tr>
+                  <tr><td>Pazar</td><td class="closed">Kapalı</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Harita alanı (placeholder)
+                 Gerçek harita eklemek için: Google Maps → Paylaş → Harita yerleştir
+                 bölümündeki <iframe> kodunu bu div'in içine yapıştırın.
+                 iframe'e loading="lazy" eklemeyi unutmayın: harita ağırdır,
+                 kullanıcı bu bölüme gelene kadar yüklenmesin. -->
+            <div class="map-placeholder">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+              <p>Google Maps haritası bu alana eklenecek</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ORTAK:FOOTER -->
+  <!-- Footer (Alt bilgi): logo, hizmet linkleri, hızlı bağlantılar, iletişim,
+       sosyal medya (demo), telif satırı ve demo uyarısı. -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div class="footer-col">
+        <a href="#anasayfa" class="logo logo--light" aria-label="İkraDent ana sayfa">
+          <svg viewBox="0 0 180 44" width="160" height="39" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradFooter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2dd4bf"/>
+                <stop offset="1" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="12" fill="url(#logoGradFooter)"/>
+            <path transform="translate(8 8) scale(1.17)" fill="#fff" d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+            <text x="54" y="31" class="logo-text">
+              <tspan class="logo-text-dark">İkra</tspan><tspan class="logo-text-accent">Dent</tspan>
+            </text>
+          </svg>
+        </a>
+        <p class="footer-slogan">Sağlıklı gülüşler, güvenilir ellerde.</p>
+        <!-- Sosyal medya: data-demo-link → tıklanınca "Demo bağlantı" uyarısı (js/main.js) -->
+        <div class="social">
+          <a href="#" data-demo-link aria-label="Instagram (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+          <a href="#" data-demo-link aria-label="Facebook (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="#" data-demo-link aria-label="LinkedIn (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Hizmetlerimiz</h2>
+        <ul class="footer-links">
+          <li><a href="hizmetler/implant.html">İmplant Tedavisi</a></li>
+          <li><a href="hizmetler/ortodonti.html">Ortodonti</a></li>
+          <li><a href="hizmetler/dis-beyazlatma.html">Diş Beyazlatma</a></li>
+          <li><a href="hizmetler/kanal-tedavisi.html">Kanal Tedavisi</a></li>
+          <li><a href="hizmetler/cocuk-dis-hekimligi.html">Çocuk Diş Hekimliği</a></li>
+          <li><a href="hizmetler/estetik-dis-hekimligi.html">Estetik Diş Hekimliği</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Hızlı Bağlantılar</h2>
+        <ul class="footer-links">
+          <li><a href="#anasayfa">Anasayfa</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="hekimlerimiz.html">Hekimlerimiz</a></li>
+          <li><a href="hasta-rehberi.html">Hasta Rehberi</a></li>
+          <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+          <li><a href="#iletisim">Randevu Al</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">İletişim</h2>
+        <ul class="footer-links">
+          <li>Caferağa Mah. Örnek Sok. No: 0<br>Kadıköy / İstanbul</li>
+          <li><a href="tel:02160000000">0216 000 00 00</a></li>
+          <li><a href="mailto:info@ikradent-demo.com">info@ikradent-demo.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year">2026</span> İkraDent Ağız ve Diş Sağlığı Polikliniği. Tüm hakları saklıdır.</p>
+        <p class="demo-note">Bu site bir portfolyo/demo çalışmasıdır, gerçek bir kliniğe ait değildir.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- /ORTAK:FOOTER -->
+
+
+  <!-- ==========================================================
+       KVKK AYDINLATMA METNİ (Modal pencere)
+       <dialog> etiketi tarayıcının hazır modal yapısıdır:
+       arka planı karartır, Esc ile kapanır, klavye odağını içinde tutar.
+       Açma/kapama js/main.js içindeki "KVKK MODAL" bölümünde.
+       NOT: Aşağıdaki metin ÖRNEKTİR. Gerçek bir klinik için mutlaka
+       bir hukuk danışmanı tarafından hazırlanmalıdır.
+       ========================================================== -->
+  <dialog class="modal" id="kvkkModal" aria-labelledby="kvkkTitle">
+    <div class="modal-header">
+      <h2 id="kvkkTitle">KVKK Aydınlatma Metni</h2>
+      <button type="button" class="modal-close" id="kvkkClose" aria-label="Kapat">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-demo-note">Bu metin portfolyo/demo amaçlı örnek bir metindir ve hukuki geçerliliği yoktur.</p>
+
+      <p>İkraDent Ağız ve Diş Sağlığı Polikliniği ("Klinik") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu sıfatıyla, kişisel verilerinizin işlenmesine ilişkin sizi bilgilendirmek isteriz.</p>
+
+      <h3>1. İşlenen Kişisel Veriler</h3>
+      <p>Randevu formu aracılığıyla paylaştığınız ad soyad, telefon numarası, tercih ettiğiniz tarih, ilgilendiğiniz hizmet ve mesaj alanına yazdığınız bilgiler işlenmektedir.</p>
+
+      <h3>2. İşleme Amaçları</h3>
+      <p>Kişisel verileriniz; randevu talebinizin alınması ve değerlendirilmesi, sizinle iletişime geçilmesi ve uygun randevu zamanının planlanması amaçlarıyla işlenir.</p>
+
+      <h3>3. Hukuki Sebep ve Toplama Yöntemi</h3>
+      <p>Verileriniz, internet sitemizdeki form aracılığıyla elektronik ortamda toplanır ve KVKK'nın 5. maddesinde belirtilen hukuki sebeplere dayanılarak işlenir. Mesaj alanına sağlık bilgisi yazmanız hâlinde bu bilgiler özel nitelikli kişisel veri sayılır ve KVKK'nın 6. maddesi kapsamında işlenir.</p>
+
+      <h3>4. Aktarım</h3>
+      <p>Kişisel verileriniz, yasal yükümlülükler dışında üçüncü kişilerle paylaşılmaz.</p>
+
+      <h3>5. Haklarınız</h3>
+      <p>KVKK'nın 11. maddesi uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve diğer haklarınızı kullanmak için <strong>info@ikradent-demo.com</strong> adresine başvurabilirsiniz.</p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" id="kvkkCancel">Kapat</button>
+      <button type="button" class="btn btn-primary" id="kvkkAccept">Okudum, onaylıyorum</button>
+    </div>
+  </dialog>
+
+
+  <!-- ORTAK:ALT-ARACLAR -->
+  <!-- Sabit WhatsApp butonu (sağ alt). Demo: data-demo-link → tıklanınca uyarı gösterir.
+       Gerçek kullanımda href="https://wa.me/90XXXXXXXXXX" yazıp data-demo-link'i silin
+       (veya js/main.js içindeki SITE_AYARLARI.demoModu'nu false yapın). -->
+  <a href="#" class="whatsapp-btn" data-demo-link aria-label="WhatsApp ile yazın (demo)" title="WhatsApp (demo)">
+    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+  </a>
+
+  <!-- Tema değiştirici (sol alt): Turkuaz ↔ Lacivert. Seçim tarayıcıda hatırlanır. -->
+  <div class="theme-switch" role="group" aria-label="Renk teması">
+    <span class="theme-switch-label">Tema</span>
+    <button type="button" class="theme-option theme-option--turkuaz" data-theme-value="turkuaz" aria-pressed="true" aria-label="Turkuaz tema" title="Turkuaz"></button>
+    <button type="button" class="theme-option theme-option--lacivert" data-theme-value="lacivert" aria-pressed="false" aria-label="Lacivert tema" title="Lacivert"></button>
+  </div>
+
+  <!-- Mobil alt bar (sadece 900px altında görünür): hızlı arama ve randevu -->
+  <nav class="mobile-bar" aria-label="Hızlı iletişim">
+    <a href="tel:02160000000" class="btn btn-outline">
+      <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> Ara
+    </a>
+    <a href="#iletisim" class="btn btn-primary">
+      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Randevu Al
+    </a>
+  </nav>
+  <!-- /ORTAK:ALT-ARACLAR -->
+
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- ==========================================================
+       SAYFA AYARLARI (head)
+       Her sayfanın kendine özel title, description ve Open Graph bilgisi vardır.
+       Yayına alınca "https://ikradent.example.com/" adreslerini gerçek alan adınızla değiştirin.
+       ========================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ---------- TEMEL SEO ---------- -->
+  <title>Hasta Rehberi | İkraDent Ağız ve Diş Sağlığı Polikliniği</title>
+  <meta name="description" content="Tedavi sonrası öneriler, doğru diş fırçalama, diş ipi kullanımı, ilk muayene ve diş hekimi kaygısı hakkında genel bilgilendirme yazıları. İkraDent, Kadıköy.">
+  <link rel="canonical" href="https://ikradent.example.com/hasta-rehberi.html">
+
+  <!-- ---------- OPEN GRAPH (WhatsApp, Facebook, LinkedIn önizlemesi) ---------- -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="İkraDent">
+  <meta property="og:title" content="Hasta Rehberi | İkraDent">
+  <meta property="og:description" content="Tedavi sonrası öneriler, doğru diş fırçalama, diş ipi kullanımı, ilk muayene ve diş hekimi kaygısı hakkında genel bilgilendirme yazıları. İkraDent, Kadıköy.">
+  <meta property="og:url" content="https://ikradent.example.com/hasta-rehberi.html">
+  <meta property="og:image" content="https://ikradent.example.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İkraDent logosu ve 'Sağlıklı gülüşler, güvenilir ellerde.' sloganı">
+
+  <!-- ---------- X (TWITTER) KARTI ---------- -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hasta Rehberi | İkraDent">
+  <meta name="twitter:description" content="Tedavi sonrası öneriler, doğru diş fırçalama, diş ipi kullanımı, ilk muayene ve diş hekimi kaygısı hakkında genel bilgilendirme yazıları. İkraDent, Kadıköy.">
+  <meta name="twitter:image" content="https://ikradent.example.com/images/og-image.png">
+
+  <!-- ORTAK:HEAD -->
+  <!-- ---------- ORTAK HEAD (tools/parcalar/head.html) ----------
+       Favicon, fontlar, stil ve script dosyaları. Tüm sayfalarda aynıdır.
+       Değiştirmek için tools/parcalar/head.html dosyasını düzenleyip
+       "node tools/ortak-guncelle.js" komutunu çalıştırın. -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Mobil tarayıcılarda adres çubuğu rengi (tema değişince JS günceller) -->
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Yerel fontlar (Inter + Poppins) ve ana stil dosyası -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Sayfa çizilmeden önce çalışır (titreme olmasın diye):
+       - JS açıksa <html>'e "js" sınıfı ekler (kaydırma animasyonları için)
+       - Demo şeridi bu oturumda kapatıldıysa gizler
+       - Daha önce seçilen renk temasını uygular -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('demoBannerClosed') === '1') document.documentElement.classList.add('demo-closed');
+      if (localStorage.getItem('ikradentTema') === 'lacivert') document.documentElement.setAttribute('data-theme', 'lacivert');
+    } catch (e) {}
+  </script>
+  <!-- Ana JavaScript dosyası (defer: sayfa yüklendikten sonra çalışır) -->
+  <script src="js/main.js" defer></script>
+  <!-- /ORTAK:HEAD -->
+</head>
+<body>
+
+  <!-- ORTAK:IKONLAR -->
+  <!-- ==========================================================
+       İKON KÜTÜPHANESİ (SVG Sprite)
+       Sayfadaki tüm ikonlar burada bir kez tanımlanır,
+       sonra <svg><use href="#icon-adi"></use></svg> ile kullanılır.
+       Görünmezdir, sadece "depo" görevi görür.
+       ========================================================== -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Diş -->
+    <symbol id="icon-tooth" viewBox="0 0 24 24">
+      <path d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+    </symbol>
+    <!-- İmplant: diş kuronu + vida -->
+    <symbol id="icon-implant" viewBox="0 0 24 24">
+      <path d="M7 2.5h10c1.6 0 2.6 1.5 2 3L18 9H6L5 5.5c-.6-1.5.4-3 2-3z"/>
+      <path d="M8 12h8M8.8 15h6.4M9.6 18h4.8M12 9v12.5"/>
+    </symbol>
+    <!-- Ortodonti: braketli dişler -->
+    <symbol id="icon-braces" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="5" height="10" rx="2"/>
+      <rect x="9.5" y="7" width="5" height="10" rx="2"/>
+      <rect x="16" y="7" width="5" height="10" rx="2"/>
+      <path d="M1.5 12h21"/>
+    </symbol>
+    <!-- Beyazlatma: parıltı -->
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/>
+      <path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+    </symbol>
+    <!-- Kanal tedavisi: diş + kök kanalları -->
+    <symbol id="icon-root" viewBox="0 0 24 24">
+      <path d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+      <path d="M9 8.5c0 3 .3 6 -1.5 10M15 8.5c0 3-.3 6 1.5 10"/>
+    </symbol>
+    <!-- Çocuk diş hekimliği: gülen yüz -->
+    <symbol id="icon-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M8 14c1 1.5 2.4 2.3 4 2.3s3-.8 4-2.3"/>
+      <path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/>
+    </symbol>
+    <!-- Estetik diş hekimliği: elmas -->
+    <symbol id="icon-gem" viewBox="0 0 24 24">
+      <path d="M6 3.5h12l3.5 5.5L12 21 2.5 9z"/>
+      <path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12"/>
+    </symbol>
+    <!-- Kalkan + onay (steril ortam) -->
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2.5l8 3v6c0 4.7-3.4 8.7-8 9.8-4.6-1.1-8-5.1-8-9.8v-6z"/>
+      <path d="M8.5 12l2.5 2.5 4.5-5"/>
+    </symbol>
+    <!-- Monitör (modern cihazlar) -->
+    <symbol id="icon-monitor" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+      <path d="M8 21h8M12 16.5V21M6.5 11l2.5-3 2.5 3.5 2-2 3 3"/>
+    </symbol>
+    <!-- Kişiler (uzman kadro) -->
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5"/>
+      <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2.2.6 3.5 2.6 3.5 5.8"/>
+    </symbol>
+    <!-- Konuşma balonu (bilgilendirme) -->
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4v-4.5A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z"/>
+      <path d="M7.5 9h9M7.5 12h6"/>
+    </symbol>
+    <!-- Telefon -->
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>
+    </symbol>
+    <!-- E-posta -->
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+      <path d="M3 6l9 7 9-7"/>
+    </symbol>
+    <!-- Konum işareti -->
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/>
+      <circle cx="12" cy="9.5" r="2.5"/>
+    </symbol>
+    <!-- Saat -->
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 7v5l3.5 2"/>
+    </symbol>
+    <!-- Takvim -->
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2"/>
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
+    </symbol>
+    <!-- Onay işareti -->
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <!-- Aşağı ok (açılır menü) -->
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <!-- Sağ ok (linkler) -->
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <!-- Bilgi -->
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 11v5.5M12 7.5v.01" stroke-width="2.4"/>
+    </symbol>
+    <!-- Kitap (hasta rehberi) -->
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/>
+      <path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M8 7.5h8M8 11h5"/>
+    </symbol>
+    <!-- Diş fırçası -->
+    <symbol id="icon-brush" viewBox="0 0 24 24">
+      <path d="M2.5 16h11"/>
+      <rect x="13.5" y="14" width="8" height="4" rx="1"/>
+      <path d="M15 14v-4M17.5 14v-4M20 14v-4"/>
+    </symbol>
+    <!-- Diş ipi (dalgalı çizgi) -->
+    <symbol id="icon-floss" viewBox="0 0 24 24">
+      <path d="M3 18c3 0 3-12 6-12s3 12 6 12 3-12 6-12"/>
+    </symbol>
+    <!-- Uyarı (demo bildirimi) -->
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 3l9.5 17h-19z"/>
+      <path d="M12 10v4.5M12 17.5v.01" stroke-width="2.4"/>
+    </symbol>
+    <!-- Instagram -->
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M17.5 6.5h.01" stroke-width="2.6"/>
+    </symbol>
+    <!-- Facebook -->
+    <symbol id="icon-facebook" viewBox="0 0 24 24">
+      <path d="M14 8.5h3V4.5h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l.8-4H14v-2.5a.5.5 0 0 1 .5-.5z"/>
+    </symbol>
+    <!-- LinkedIn -->
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13.5a2.5 2.5 0 0 1 5 0v3"/>
+    </symbol>
+    <!-- WhatsApp (dolgulu telefon ahizesi içerir) -->
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/>
+      <path fill="currentColor" stroke="none" d="M8.6 7.4c.3-.3.8-.3 1 .1l1 1.6c.2.3.1.7-.1.9l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.6-.3.9-.1l1.6 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.5.7-2.3.4-2.2-1-4-2.8-5-5-.3-.8-.2-1.7.4-2.3z"/>
+    </symbol>
+  </svg>
+  <!-- /ORTAK:IKONLAR -->
+
+
+  <!-- ORTAK:DEMO-SERIT -->
+  <!-- Demo şeridi: kapatma butonu js/main.js içindeki "DEMO ŞERİDİ" bölümünde çalışır;
+       kapatılınca tarayıcı oturumu boyunca gizli kalır. -->
+  <div class="demo-banner" id="demoBanner" role="note">
+    <p><strong>Demo:</strong> Bu site bir portfolyo/demo çalışmasıdır. İkraDent gerçek bir klinik değildir.</p>
+    <button type="button" class="demo-banner-close" id="demoBannerClose" aria-label="Demo uyarısını kapat">&times;</button>
+  </div>
+  <!-- /ORTAK:DEMO-SERIT -->
+
+
+  <!-- ORTAK:HEADER -->
+  <!-- Üst menü (Header)
+       {{AKTIF:...}} yer tutucuları, araç tarafından bulunulan sayfaya göre
+       class="... active" aria-current="page" olarak doldurulur.
+       data-spy: anasayfada kaydırırken o an görünen bölümü menüde vurgulamak için. -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+
+      <!-- Logo (anasayfaya döner) -->
+      <a href="index.html" class="logo" aria-label="İkraDent ana sayfa">
+        <svg viewBox="0 0 180 44" width="160" height="39" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2dd4bf"/>
+              <stop offset="1" stop-color="#0e7490"/>
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="12" fill="url(#logoGrad)"/>
+          <path transform="translate(8 8) scale(1.17)" fill="#fff" d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+          <text x="54" y="31" class="logo-text">
+            <tspan class="logo-text-dark">İkra</tspan><tspan class="logo-text-accent">Dent</tspan>
+          </text>
+        </svg>
+      </a>
+
+      <!-- Menü linkleri (mobilde hamburger ile açılır) -->
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-spy="anasayfa">Anasayfa</a></li>
+          <li class="nav-item--dropdown">
+            <a href="index.html#hizmetler" class="nav-link" data-spy="hizmetler">
+              Hizmetlerimiz <svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </a>
+            <!-- Açılır hizmet listesi -->
+            <ul class="dropdown">
+              <li><a href="hizmetler/implant.html">İmplant Tedavisi</a></li>
+              <li><a href="hizmetler/ortodonti.html">Ortodonti</a></li>
+              <li><a href="hizmetler/dis-beyazlatma.html">Diş Beyazlatma</a></li>
+              <li><a href="hizmetler/kanal-tedavisi.html">Kanal Tedavisi</a></li>
+              <li><a href="hizmetler/cocuk-dis-hekimligi.html">Çocuk Diş Hekimliği</a></li>
+              <li><a href="hizmetler/estetik-dis-hekimligi.html">Estetik Diş Hekimliği</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#hakkimizda" class="nav-link" data-spy="hakkimizda">Hakkımızda</a></li>
+          <li><a href="hekimlerimiz.html" class="nav-link" data-spy="hekimler">Hekimlerimiz</a></li>
+          <li><a href="hasta-rehberi.html" class="nav-link active" aria-current="page">Hasta Rehberi</a></li>
+          <li><a href="index.html#iletisim" class="nav-link" data-spy="iletisim">İletişim</a></li>
+        </ul>
+        <a href="index.html#iletisim" class="btn btn-primary nav-cta">Randevu Al</a>
+      </nav>
+
+      <!-- Hamburger butonu (sadece mobilde görünür) -->
+      <button class="hamburger" id="hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <!-- /ORTAK:HEADER -->
+
+
+  <main>
+
+    <!-- ==========================================================
+         SAYFA BAŞLIĞI
+         ========================================================== -->
+    <section class="page-hero page-hero--simple">
+      <div class="container">
+        <div>
+          <nav class="breadcrumb" aria-label="Sayfa yolu">
+            <ol>
+              <li><a href="index.html">Anasayfa</a></li>
+              <li aria-current="page">Hasta Rehberi</li>
+            </ol>
+          </nav>
+          <h1 class="page-title">Hasta Rehberi</h1>
+          <p class="page-lead">Ağız ve diş sağlığınızı korumanıza yardımcı olacak kısa ve anlaşılır bilgilendirme yazıları.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         İÇİNDEKİLER (yazılara giden kartlar)
+         ========================================================== -->
+    <section class="section">
+      <div class="container">
+        <!-- Ekranda görünmez; ekran okuyucular ve doğru başlık sırası için -->
+        <h2 class="visually-hidden">Rehber yazıları</h2>
+        <div class="services-grid">
+          <a href="#tedavi-sonrasi" class="card toc-card reveal">
+            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></div>
+            <p class="article-meta">Rehber 1</p>
+            <h3>Tedavi Sonrası Dikkat Edilmesi Gerekenler</h3>
+            <p>Diş çekimi, dolgu ve kanal tedavisinin ardından ilk günlerde dikkat etmeniz gereken genel öneriler.</p>
+            <span class="card-link">Okumaya başla <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+          <a href="#dis-fircalama" class="card toc-card reveal">
+            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg></div>
+            <p class="article-meta">Rehber 2</p>
+            <h3>Doğru Diş Fırçalama</h3>
+            <p>Günlük ağız bakımının temeli olan diş fırçalamayı doğru yapmak için adım adım öneriler.</p>
+            <span class="card-link">Okumaya başla <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+          <a href="#dis-ipi" class="card toc-card reveal">
+            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-floss"></use></svg></div>
+            <p class="article-meta">Rehber 3</p>
+            <h3>Diş İpi ve Ara Yüz Temizliği</h3>
+            <p>Diş fırçasının ulaşamadığı diş aralarını temizlemek için diş ipi ve ara yüz fırçası kullanımı.</p>
+            <span class="card-link">Okumaya başla <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+          <a href="#ilk-muayene" class="card toc-card reveal">
+            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></div>
+            <p class="article-meta">Rehber 4</p>
+            <h3>İlk Muayenede Neler Olur?</h3>
+            <p>İlk ziyaretinizde sizi nelerin beklediği ve randevuya gelmeden önce hazırlayabilecekleriniz.</p>
+            <span class="card-link">Okumaya başla <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+          <a href="#dis-hekimi-kaygisi" class="card toc-card reveal">
+            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-smile"></use></svg></div>
+            <p class="article-meta">Rehber 5</p>
+            <h3>Diş Hekimi Kaygısıyla Başa Çıkma</h3>
+            <p>Diş hekimine gitmekten çekinenler için ziyareti kolaylaştırabilecek pratik öneriler.</p>
+            <span class="card-link">Okumaya başla <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         REHBER 1: TEDAVİ SONRASI DİKKAT EDİLMESİ GEREKENLER
+         ========================================================== -->
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <article class="prose article reveal" id="tedavi-sonrasi">
+          <!-- İÇERİK KONTROLÜ GEREKLİ -->
+          <p class="article-meta">Rehber 1</p>
+          <h2 class="section-title">Tedavi Sonrası Dikkat Edilmesi Gerekenler</h2>
+
+          <p>Tedavi sonrasındaki ilk günler iyileşme açısından önemlidir. Aşağıdaki öneriler genel bilgilendirme amaçlıdır; <strong>hekiminizin size özel verdiği talimatlar her zaman önceliklidir.</strong></p>
+
+          <h3>Diş çekimi sonrası</h3>
+          <ul class="bullet-list">
+            <li>Hekiminizin yerleştirdiği tamponu önerilen süre boyunca (genellikle yarım saat kadar) hafifçe ısırarak tutun.</li>
+            <li>İlk 24 saat boyunca sık tükürmekten, kuvvetli gargara yapmaktan ve pipetle içecek içmekten kaçının; bunlar pıhtının yerinden oynamasına neden olabilir.</li>
+            <li>Sigara içmeyin; sigara iyileşmeyi olumsuz etkileyebilir.</li>
+            <li>Uyuşukluk geçene kadar yemek yemeyin, ilk gün çok sıcak yiyecek ve içeceklerden uzak durun.</li>
+            <li>Şişliği azaltmak için hekiminiz önerdiyse yanağın dışından aralıklarla soğuk uygulama yapabilirsiniz.</li>
+            <li>Diş fırçalamaya devam edin, ancak çekim bölgesine dikkatli yaklaşın.</li>
+          </ul>
+
+          <h3>Dolgu ve kanal tedavisi sonrası</h3>
+          <ul class="bullet-list">
+            <li>Uyuşukluk geçene kadar yemek yemeyin; dudak veya yanağınızı fark etmeden ısırabilirsiniz.</li>
+            <li>Geçici dolgu yapıldıysa o tarafla sert ve yapışkan yiyecekleri çiğnemeyin.</li>
+            <li>Birkaç gün süren hafif hassasiyet görülebilir; ağrı kesici kullanımı için hekiminize danışın.</li>
+          </ul>
+
+          <h3>Ne zaman hekime başvurmalısınız?</h3>
+          <ul class="bullet-list">
+            <li>Ağrı giderek artıyorsa veya geçmiyorsa</li>
+            <li>Kanama durmuyorsa</li>
+            <li>Şişlik artıyorsa veya ateşiniz yükseliyorsa</li>
+            <li>Isırırken dişte yükseklik veya rahatsızlık hissediyorsanız</li>
+          </ul>
+
+          <p class="info-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Size özel öneriler için hekiminize danışın.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         REHBER 2: DOĞRU DİŞ FIRÇALAMA
+         ========================================================== -->
+    <section class="section">
+      <div class="container container--narrow">
+        <article class="prose article reveal" id="dis-fircalama">
+          <!-- İÇERİK KONTROLÜ GEREKLİ -->
+          <p class="article-meta">Rehber 2</p>
+          <h2 class="section-title">Doğru Diş Fırçalama</h2>
+
+          <p>Düzenli ve doğru diş fırçalama, çürük ve diş eti hastalıklarından korunmada en temel alışkanlıklardan biridir. Genel olarak dişlerin <strong>günde en az iki kez, yaklaşık iki dakika</strong> fırçalanması ve florürlü diş macunu kullanılması önerilir.</p>
+
+          <h3>Adım adım fırçalama</h3>
+          <ol class="number-list">
+            <li>Yumuşak veya orta sertlikte kıllara sahip bir fırça seçin.</li>
+            <li>Fırçayı diş eti ile diş birleşimine yaklaşık 45 derecelik açıyla yerleştirin.</li>
+            <li>Sert bastırmadan, küçük dairesel veya titreşim hareketleriyle fırçalayın.</li>
+            <li>Dişlerin dış, iç ve çiğneme yüzeylerinin hepsini sırayla fırçalayın.</li>
+            <li>Ön dişlerin iç yüzeyleri için fırçayı dikey tutun.</li>
+            <li>Son olarak dilinizi de nazikçe temizleyin.</li>
+          </ol>
+
+          <h3>Bilmeniz gerekenler</h3>
+          <ul class="bullet-list">
+            <li>Fırçanızı yaklaşık üç ayda bir ya da kılları açıldığında değiştirin.</li>
+            <li>Fırçaladıktan sonra macunu tükürmek ve ağzı çok fazla suyla çalkalamamak, florürün etkisini sürdürmesine yardımcı olabilir.</li>
+            <li>Sert fırçalamak dişleri daha iyi temizlemez; diş eti çekilmesine ve aşınmaya yol açabilir.</li>
+            <li>Çocuklarda kullanılacak macun miktarı yaşa göre değişir; küçük çocukların fırçalaması bir yetişkinin gözetiminde yapılmalıdır.</li>
+          </ul>
+
+          <p class="info-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Size özel öneriler için hekiminize danışın.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         REHBER 3: DİŞ İPİ VE ARA YÜZ TEMİZLİĞİ
+         ========================================================== -->
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <article class="prose article reveal" id="dis-ipi">
+          <!-- İÇERİK KONTROLÜ GEREKLİ -->
+          <p class="article-meta">Rehber 3</p>
+          <h2 class="section-title">Diş İpi ve Ara Yüz Temizliği</h2>
+
+          <p>Diş fırçası, dişlerin birbirine bakan yüzeylerine (ara yüzlere) tam olarak ulaşamaz. Bu bölgelerde biriken plak; çürük, diş eti iltihabı ve ağız kokusuna neden olabilir. Bu nedenle ara yüzlerin <strong>günde bir kez</strong> temizlenmesi önerilir.</p>
+
+          <h3>Diş ipi nasıl kullanılır?</h3>
+          <ol class="number-list">
+            <li>Yaklaşık 40 cm uzunluğunda diş ipi alın ve uçlarını iki elinizin orta parmaklarına sarın.</li>
+            <li>İpi baş ve işaret parmaklarınızla gergin tutarak iki diş arasına nazikçe kaydırın; sertçe bastırmayın.</li>
+            <li>İpi dişin yüzeyine "C" harfi şeklinde sarın ve yukarı-aşağı hareket ettirin.</li>
+            <li>Her diş aralığı için ipin temiz bir bölümünü kullanın.</li>
+          </ol>
+
+          <h3>Alternatifler ve ipuçları</h3>
+          <ul class="bullet-list">
+            <li>Diş araları geniş olan kişiler veya köprü, implant ve braket kullananlar için ara yüz fırçaları daha kullanışlı olabilir. Uygun boyutu hekiminiz önerebilir.</li>
+            <li>Ağız duşu ek bir yardımcı olarak kullanılabilir, ancak tek başına diş ipinin yerini tutmayabilir.</li>
+            <li>Diş ipi kullanmaya yeni başladığınızda ilk günlerde hafif kanama olabilir. Kanama devam ederse diş eti sağlığınız için hekiminize başvurun.</li>
+          </ul>
+
+          <p class="info-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Size özel öneriler için hekiminize danışın.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         REHBER 4: İLK MUAYENEDE NELER OLUR?
+         ========================================================== -->
+    <section class="section">
+      <div class="container container--narrow">
+        <article class="prose article reveal" id="ilk-muayene">
+          <!-- İÇERİK KONTROLÜ GEREKLİ -->
+          <p class="article-meta">Rehber 4</p>
+          <h2 class="section-title">İlk Muayenede Neler Olur?</h2>
+
+          <p>İlk muayene; ağız ve diş sağlığınızın genel durumunun değerlendirildiği, şikayetlerinizin dinlendiği ve gerekiyorsa tedavi seçeneklerinin konuşulduğu bir görüşmedir. Her muayene kişiye göre farklılık gösterse de genel olarak aşağıdaki adımlar izlenir.</p>
+
+          <h3>Muayene sırasında</h3>
+          <ol class="number-list">
+            <li>Şikayetleriniz, genel sağlık durumunuz ve kullandığınız ilaçlar sorulur.</li>
+            <li>Dişler, diş etleri ve ağız içi dokular gözle ve gerekli aletlerle kontrol edilir.</li>
+            <li>Hekim gerekli görürse röntgen çekilir.</li>
+            <li>Bulgular ve varsa tedavi seçenekleri sizinle paylaşılır; sorularınızı sorabilirsiniz.</li>
+            <li>Tedavi gerekiyorsa sizinle birlikte bir plan oluşturulur ve sonraki randevu belirlenir.</li>
+          </ol>
+
+          <h3>Randevuya gelmeden önce</h3>
+          <ul class="bullet-list">
+            <li>Düzenli kullandığınız ilaçların adlarını not alın.</li>
+            <li>Varsa kronik hastalıklarınızı, alerjilerinizi ve hamilelik durumunuzu hekiminize bildirmeye hazırlıklı olun.</li>
+            <li>Elinizde daha önce çekilmiş diş röntgenleri veya tedavi kayıtları varsa yanınızda getirin.</li>
+            <li>Şikayetlerinizi (ne zaman başladığı, ne zaman arttığı gibi) önceden not almanız görüşmeyi kolaylaştırabilir.</li>
+            <li>Randevu saatinden birkaç dakika önce gelmeniz, kayıt işlemleri için zaman kazandırır.</li>
+          </ul>
+
+          <p class="info-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Size özel öneriler için hekiminize danışın.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         REHBER 5: DİŞ HEKİMİ KAYGISIYLA BAŞA ÇIKMA
+         ========================================================== -->
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <article class="prose article reveal" id="dis-hekimi-kaygisi">
+          <!-- İÇERİK KONTROLÜ GEREKLİ -->
+          <p class="article-meta">Rehber 5</p>
+          <h2 class="section-title">Diş Hekimi Kaygısıyla Başa Çıkma</h2>
+
+          <p>Diş hekimine gitmek konusunda kaygı yaşamak oldukça yaygındır. Ancak kaygı nedeniyle kontrollerin ertelenmesi, küçük sorunların zamanla büyümesine yol açabilir. Aşağıdaki öneriler ziyaretinizi daha rahat geçirmenize yardımcı olabilir.</p>
+
+          <h3>Randevudan önce</h3>
+          <ul class="bullet-list">
+            <li>Randevunuzu, kendinizi aceleye getirmeyeceğiniz ve dinlenmiş olacağınız bir saate almayı tercih edin.</li>
+            <li>Randevuya güvendiğiniz bir yakınınızla gelebilirsiniz.</li>
+            <li>Kaygı yaşadığınızı randevu alırken veya muayene başında ekibe söyleyin; buna göre daha yavaş ilerlemek mümkündür.</li>
+          </ul>
+
+          <h3>Muayene sırasında</h3>
+          <ul class="bullet-list">
+            <li>Yapılacak işlemi önceden açıklamasını hekiminizden isteyebilirsiniz; ne olacağını bilmek kaygıyı azaltabilir.</li>
+            <li>Hekiminizle, işleme ara vermek istediğinizde kullanacağınız bir işaret (örneğin elinizi kaldırmak) üzerinde anlaşın.</li>
+            <li>Yavaş ve derin nefes almak, kasların gevşemesine yardımcı olabilir.</li>
+            <li>İzin verilirse kulaklıkla müzik dinlemek dikkatinizi dağıtmanıza yardımcı olabilir.</li>
+          </ul>
+
+          <h3>Çocuklarda</h3>
+          <ul class="bullet-list">
+            <li>Diş hekiminden olumlu bir dille bahsedin; "acımayacak" gibi korkuyu çağrıştıran ifadeler yerine sakin bir anlatım tercih edin.</li>
+            <li>İlk ziyaretin tedavi gerektirmeyen bir kontrol ziyareti olması, çocuğun ortama alışmasını kolaylaştırabilir.</li>
+          </ul>
+
+          <p class="info-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Kaygınız günlük yaşamınızı veya tedavinizi belirgin şekilde etkiliyorsa bunu hekiminizle konuşmanız önerilir; size uygun seçenekler birlikte değerlendirilebilir.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         RANDEVU ÇAĞRISI
+         ========================================================== -->
+    <section class="section">
+      <div class="container">
+        <!-- Randevu çağrı bandı -->
+        <div class="cta-band reveal">
+          <div>
+            <h2>Sorularınız mı var?</h2>
+            <p>Formu doldurun, ekibimiz uygun bir zaman için sizinle iletişime geçsin.</p>
+          </div>
+          <a href="index.html#iletisim" class="btn btn-light"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Randevu Al</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ORTAK:FOOTER -->
+  <!-- Footer (Alt bilgi): logo, hizmet linkleri, hızlı bağlantılar, iletişim,
+       sosyal medya (demo), telif satırı ve demo uyarısı. -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div class="footer-col">
+        <a href="index.html" class="logo logo--light" aria-label="İkraDent ana sayfa">
+          <svg viewBox="0 0 180 44" width="160" height="39" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradFooter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2dd4bf"/>
+                <stop offset="1" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="12" fill="url(#logoGradFooter)"/>
+            <path transform="translate(8 8) scale(1.17)" fill="#fff" d="M12 4.2C10.5 3 8.8 2.5 7 2.5 4 2.5 2.5 5 2.5 8c0 3 1.1 5 1.7 8 .6 3 1.1 5.5 2.8 5.5 1.6 0 2-2 2.5-4 .4-1.7 1.1-2.5 2.5-2.5s2.1.8 2.5 2.5c.5 2 .9 4 2.5 4 1.7 0 2.2-2.5 2.8-5.5.6-3 1.7-5 1.7-8 0-3-1.5-5.5-4.5-5.5-1.8 0-3.5.5-5 1.7z"/>
+            <text x="54" y="31" class="logo-text">
+              <tspan class="logo-text-dark">İkra</tspan><tspan class="logo-text-accent">Dent</tspan>
+            </text>
+          </svg>
+        </a>
+        <p class="footer-slogan">Sağlıklı gülüşler, güvenilir ellerde.</p>
+        <!-- Sosyal medya: data-demo-link → tıklanınca "Demo bağlantı" uyarısı (js/main.js) -->
+        <div class="social">
+          <a href="#" data-demo-link aria-label="Instagram (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+          <a href="#" data-demo-link aria-label="Facebook (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="#" data-demo-link aria-label="LinkedIn (demo)"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Hizmetlerimiz</h2>
+        <ul class="footer-links">
+          <li><a href="hizmetler/implant.html">İmplant Tedavisi</a></li>
+          <li><a href="hizmetler/ortodonti.html">Ortodonti</a></li>
+          <li><a href="hizmetler/dis-beyazlatma.html">Diş Beyazlatma</a></li>
+          <li><a href="hizmetler/kanal-tedavisi.html">Kanal Tedavisi</a></li>
+          <li><a href="hizmetler/cocuk-dis-hekimligi.html">Çocuk Diş Hekimliği</a></li>
+          <li><a href="hizmetler/estetik-dis-hekimligi.html">Estetik Diş Hekimliği</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Hızlı Bağlantılar</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+          <li><a href="hekimlerimiz.html">Hekimlerimiz</a></li>
+          <li><a href="hasta-rehberi.html">Hasta Rehberi</a></li>
+          <li><a href="index.html#sss">Sıkça Sorulan Sorular</a></li>
+          <li><a href="index.html#iletisim">Randevu Al</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">İletişim</h2>
+        <ul class="footer-links">
+          <li>Caferağa Mah. Örnek Sok. No: 0<br>Kadıköy / İstanbul</li>
+          <li><a href="tel:02160000000">0216 000 00 00</a></li>
+          <li><a href="mailto:info@ikradent-demo.com">info@ikradent-demo.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year">2026</span> İkraDent Ağız ve Diş Sağlığı Polikliniği. Tüm hakları saklıdır.</p>
+        <p class="demo-note">Bu site bir portfolyo/demo çalışmasıdır, gerçek bir kliniğe ait değildir.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- /ORTAK:FOOTER -->
+
+
+  <!-- ORTAK:ALT-ARACLAR -->
+  <!-- Sabit WhatsApp butonu (sağ alt). Demo: data-demo-link → tıklanınca uyarı gösterir.
+       Gerçek kullanımda href="https://wa.me/90XXXXXXXXXX" yazıp data-demo-link'i silin
+       (veya js/main.js içindeki SITE_AYARLARI.demoModu'nu false yapın). -->
+  <a href="#" class="whatsapp-btn" data-demo-link aria-label="WhatsApp ile yazın (demo)" title="WhatsApp (demo)">
+    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+  </a>
+
+  <!-- Tema değiştirici (sol alt): Turkuaz ↔ Lacivert. Seçim tarayıcıda hatırlanır. -->
+  <div class="theme-switch" role="group" aria-label="Renk teması">
+    <span class="theme-switch-label">Tema</span>
+    <button type="button" class="theme-option theme-option--turkuaz" data-theme-value="turkuaz" aria-pressed="true" aria-label="Turkuaz tema" title="Turkuaz"></button>
+    <button type="button" class="theme-option theme-option--lacivert" data-theme-value="lacivert" aria-pressed="false" aria-label="Lacivert tema" title="Lacivert"></button>
+  </div>
+
+  <!-- Mobil alt bar (sadece 900px altında görünür): hızlı arama ve randevu -->
+  <nav class="mobile-bar" aria-label="Hızlı iletişim">
+    <a href="tel:02160000000" class="btn btn-outline">
+      <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> Ara
+    </a>
+    <a href="index.html#iletisim" class="btn btn-primary">
+      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Randevu Al
+    </a>
+  </nav>
+  <!-- /ORTAK:ALT-ARACLAR -->
+
+</body>
+</html>

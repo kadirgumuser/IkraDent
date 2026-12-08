@@ -1,0 +1,26 @@
+  <!-- ---------- ORTAK HEAD (tools/parcalar/head.html) ----------
+       Favicon, fontlar, stil ve script dosyaları. Tüm sayfalarda aynıdır.
+       Değiştirmek için tools/parcalar/head.html dosyasını düzenleyip
+       "node tools/ortak-guncelle.js" komutunu çalıştırın. -->
+  <link rel="icon" type="image/svg+xml" href="{{KOK}}images/favicon.svg">
+  <link rel="apple-touch-icon" href="{{KOK}}images/apple-touch-icon.png">
+  <!-- Mobil tarayıcılarda adres çubuğu rengi (tema değişince JS günceller) -->
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Yerel fontlar (Inter + Poppins) ve ana stil dosyası -->
+  <link rel="stylesheet" href="{{KOK}}css/fonts.css">
+  <link rel="stylesheet" href="{{KOK}}css/style.css">
+
+  <!-- Sayfa çizilmeden önce çalışır (titreme olmasın diye):
+       - JS açıksa <html>'e "js" sınıfı ekler (kaydırma animasyonları için)
+       - Demo şeridi bu oturumda kapatıldıysa gizler
+       - Daha önce seçilen renk temasını uygular -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('demoBannerClosed') === '1') document.documentElement.classList.add('demo-closed');
+      if (localStorage.getItem('ikradentTema') === 'lacivert') document.documentElement.setAttribute('data-theme', 'lacivert');
+    } catch (e) {}
+  </script>
+  <!-- Ana JavaScript dosyası (defer: sayfa yüklendikten sonra çalışır) -->
+  <script src="{{KOK}}js/main.js" defer></script>
